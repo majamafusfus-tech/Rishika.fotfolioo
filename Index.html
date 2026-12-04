@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rishika | Web Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar" id="navbar">
+    <a href="#home" class="logo">Rishika<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="eyebrow">Web Designer</p>
+      <h1>Hi, I'm <em>Rishika</em></h1>
+      <p class="hero-text">I design elegant, minimal and modern websites that make brands look unforgettable.</p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+    </div>
+    <div class="scroll-hint">Scroll ↓</div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container about-grid reveal">
+      <div class="about-photo">
+        <span>R</span>
+      </div>
+      <div>
+        <p class="eyebrow">About Me</p>
+        <h2>Design with <em>purpose</em></h2>
+        <p>I am Rishika, a passionate web designer who loves turning ideas into clean and beautiful digital experiences. I believe great design is simple, elegant and useful.</p>
+        <p>I focus on mobile-first layouts, premium typography and smooth details that make every visitor feel something.</p>
+        <div class="stats">
+          <div><h3>20+</h3><p>Projects</p></div>
+          <div><h3>3+</h3><p>Years</p></div>
+          <div><h3>15+</h3><p>Clients</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark-alt" id="skills">
+    <div class="container reveal">
+      <p class="eyebrow">My Skills</p>
+      <h2>What I <em>do best</em></h2>
+      <div class="skills-grid">
+        <div class="skill">
+          <div class="skill-top"><span>HTML & CSS</span><span>90%</span></div>
+          <div class="bar"><div class="fill" data-width="90"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-top"><span>UI / UX Design</span><span>85%</span></div>
+          <div class="bar"><div class="fill" data-width="85"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-top"><span>JavaScript</span><span>70%</span></div>
+          <div class="bar"><div class="fill" data-width="70"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-top"><span>Responsive Design</span><span>95%</span></div>
+          <div class="bar"><div class="fill" data-width="95"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-top"><span>Figma</span><span>80%</span></div>
+          <div class="bar"><div class="fill" data-width="80"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="container">
+      <p class="eyebrow reveal">My Projects</p>
+      <h2 class="reveal">Selected <em>work</em></h2>
+      <div class="projects-grid">
+        <article class="card reveal">
+          <div class="card-img g1"></div>
+          <div class="card-body">
+            <h3>Luxury Fashion Store</h3>
+            <p>Elegant e-commerce design for a boutique brand.</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-img g2"></div>
+          <div class="card-body">
+            <h3>Cafe Landing Page</h3>
+            <p>Warm, minimal landing page with smooth animations.</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-img g3"></div>
+          <div class="card-body">
+            <h3>Photographer Portfolio</h3>
+            <p>Clean gallery layout that lets the photos shine.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark-alt" id="contact">
+    <div class="container contact reveal">
+      <p class="eyebrow">Contact Me</p>
+      <h2>Let's create <em>something great</em></h2>
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+        <p class="form-msg" id="formMsg"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p class="logo">Rishika<span>.</span></p>
+    <div class="socials">
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Behance</a>
+    </div>
+    <p class="copy">© <span id="year"></span> Rishika. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
