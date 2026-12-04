@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rishika | Web Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0b0b0b;--soft:#151515;--beige:#d8c3a5;--cream:#f3ebdd;--muted:#a89f91;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',Arial,sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--black);color:var(--cream);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+em{color:var(--beige);font-style:italic}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15}
+h2{font-size:2.4rem;margin-bottom:1.5rem}
+.container{width:90%;max-width:1100px;margin:0 auto}
+.section{padding:5rem 0}
+.alt{background:var(--soft)}
+.eyebrow{text-transform:uppercase;letter-spacing:4px;font-size:.75rem;color:var(--beige);margin-bottom:1rem}
+.btn{display:inline-block;padding:.9rem 2rem;border-radius:50px;font-size:.9rem;letter-spacing:1px;border:1px solid var(--beige);cursor:pointer;transition:all .4s;font-family:var(--sans)}
+.btn-p{background:var(--beige);color:var(--black)}
+.btn-p:hover{background:transparent;color:var(--beige);transform:translateY(-3px)}
+.btn-o{background:transparent;color:var(--beige)}
+.btn-o:hover{background:var(--beige);color:var(--black);transform:translateY(-3px)}
+.navbar{position:fixed;top:0;left:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:calc(1.2rem + env(safe-area-inset-top,0px)) 5% 1.2rem;z-index:100;transition:all .4s}
+.navbar.scrolled{background:rgba(11,11,11,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(216,195,165,.15)}
+.logo{font-family:var(--serif);font-size:1.8rem;font-weight:700}
+.logo span{color:var(--beige)}
+.menu-btn{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;gap:5px;z-index:101;padding:6px}
+.menu-btn span{width:26px;height:2px;background:var(--beige);transition:.3s}
+.menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0}
+.menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-links{position:fixed;top:0;right:-100%;width:70%;height:100vh;background:var(--black);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2rem;transition:right .5s;border-left:1px solid rgba(216,195,165,.2)}
+.nav-links.open{right:0}
+.nav-links a{font-family:var(--serif);font-size:1.6rem;position:relative}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--beige);transition:width .4s}
+.nav-links a:hover{color:var(--beige)}
+.nav-links a:hover::after{width:100%}
+.hero{min-height:100vh;display:flex;align-items:center;padding:6rem 5% 3rem;position:relative;background:radial-gradient(circle at 80% 20%,rgba(216,195,165,.15),transparent 50%),var(--black)}
+.hero-content{max-width:700px;animation:fadeUp 1.2s ease both}
+.hero h1{font-size:3.2rem;margin-bottom:1.2rem}
+.hero-text{color:var(--muted);font-size:1.05rem;margin-bottom:2rem;max-width:480px}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.scroll-hint{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);font-size:.75rem;letter-spacing:3px;color:var(--muted);animation:float 2s ease-in-out infinite}
+.about-grid{display:grid;gap:2.5rem}
+.photo{aspect-ratio:1/1;max-width:320px;border:1px solid var(--beige);border-radius:200px 200px 20px 20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#1d1a16,#0b0b0b);transition:transform .5s}
+.photo:hover{transform:scale(1.03) rotate(-1deg)}
+.photo span{font-family:var(--serif);font-size:7rem;color:var(--beige)}
+.about-grid p{color:var(--muted);margin-bottom:1rem}
+.stats{display:flex;gap:2rem;margin-top:1.5rem}
+.stats h3{font-size:2.2rem;color:var(--beige)}
+.stats p{font-size:.85rem;margin:0}
+.skills{display:grid;gap:1.6rem;margin-top:2rem}
+.skill-top{display:flex;justify-content:space-between;margin-bottom:.5rem;font-size:.95rem}
+.bar{height:4px;background:rgba(216,195,165,.15);border-radius:4px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--beige),#f3ebdd);transition:width 1.6s cubic-bezier(.22,1,.36,1)}
+.projects{display:grid;gap:1.8rem;margin-top:2rem}
+.card{background:var(--soft);border:1px solid rgba(216,195,165,.15);border-radius:16px;overflow:hidden;transition:transform .5s,border-color .5s,box-shadow .5s}
+.card:hover{transform:translateY(-10px);border-color:var(--beige);box-shadow:0 20px 40px rgba(216,195,165,.1)}
+.card-img{height:200px;transition:transform .6s}
+.card:hover .card-img{transform:scale(1.08)}
+.g1{background:linear-gradient(135deg,#3a2f22,#d8c3a5)}
+.g2{background:linear-gradient(135deg,#1a1a1a,#8a7456)}
+.g3{background:linear-gradient(135deg,#d8c3a5,#1a1511)}
+.card-body{padding:1.4rem;position:relative;background:var(--soft)}
+.card-body h3{font-size:1.5rem;margin-bottom:.4rem}
+.card-body p{color:var(--muted);font-size:.9rem}
+.contact{max-width:600px;text-align:center}
+form{display:flex;flex-direction:column;gap:1rem;margin-top:2rem}
+input,textarea{background:transparent;border:1px solid rgba(216,195,165,.3);border-radius:10px;padding:1rem;color:var(--cream);font-family:var(--sans);font-size:1rem;transition:border-color .3s,box-shadow .3s}
+input:focus,textarea:focus{outline:none;border-color:var(--beige);box-shadow:0 0 0 3px rgba(216,195,165,.12)}
+::placeholder{color:var(--muted)}
+.form-msg{color:var(--beige);min-height:1.5rem}
+.footer{text-align:center;padding:3rem 5% 2rem;border-top:1px solid rgba(216,195,165,.15)}
+.socials{display:flex;justify-content:center;gap:1.5rem;margin:1rem 0;flex-wrap:wrap}
+.socials a{color:var(--muted);transition:color .3s,transform .3s}
+.socials a:hover{color:var(--beige);transform:translateY(-3px)}
+.copy{color:var(--muted);font-size:.8rem}
+.reveal{opacity:0;transform:translateY(40px);transition:all 1s ease}
+.reveal.show{opacity:1;transform:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(min-width:768px){h2{font-size:3.2rem}.hero h1{font-size:5rem}.menu-btn{display:none}.nav-links{position:static;flex-direction:row;width:auto;height:auto;background:none;border:none;gap:2.2rem}.nav-links a{font-size:1rem;font-family:var(--sans)}.about-grid{grid-template-columns:1fr 1.3fr;align-items:center}.projects{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header class="navbar" id="navbar">
+<a href="#home" class="logo">Rishika<span>.</span></a>
+<button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+<nav class="nav-links" id="navLinks"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<p class="eyebrow">Web Designer</p>
+<h1>Hi, I’m <em>Rishika</em></h1>
+<p class="hero-text">I design elegant, minimal and modern websites that make brands look unforgettable.</p>
+<div class="hero-btns"><a href="#projects" class="btn btn-p">View My Work</a><a href="#contact" class="btn btn-o">Contact Me</a></div>
+</div>
+<div class="scroll-hint">Scroll ↓</div>
+</section>
+
+<section class="section" id="about">
+<div class="container about-grid reveal">
+<div class="photo"><span>R</span></div>
+<div>
+<p class="eyebrow">About Me</p>
+<h2>Design with <em>purpose</em></h2>
+<p>I am Rishika, a passionate web designer who loves turning ideas into clean and beautiful digital experiences. I believe great design is simple, elegant and useful.</p>
+<p>I focus on mobile-first layouts, premium typography and smooth details that make every visitor feel something.</p>
+<div class="stats"><div><h3>20+</h3><p>Projects</p></div><div><h3>3+</h3><p>Years</p></div><div><h3>15+</h3><p>Clients</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="section alt" id="skills">
+<div class="container reveal">
+<p class="eyebrow">My Skills</p>
+<h2>What I <em>do best</em></h2>
+<div class="skills">
+<div><div class="skill-top"><span>HTML &amp; CSS</span><span>90%</span></div><div class="bar"><div class="fill" data-width="90"></div></div></div>
+<div><div class="skill-top"><span>UI / UX Design</span><span>85%</span></div><div class="bar"><div class="fill" data-width="85"></div></div></div>
+<div><div class="skill-top"><span>JavaScript</span><span>70%</span></div><div class="bar"><div class="fill" data-width="70"></div></div></div>
+<div><div class="skill-top"><span>Responsive Design</span><span>95%</span></div><div class="bar"><div class="fill" data-width="95"></div></div></div>
+<div><div class="skill-top"><span>Figma</span><span>80%</span></div><div class="bar"><div class="fill" data-width="80"></div></div></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="projects">
+<div class="container">
+<p class="eyebrow reveal">My Projects</p>
+<h2 class="reveal">Selected <em>work</em></h2>
+<div class="projects">
+<article class="card reveal"><div class="card-img g1"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block"><rect x="20" y="16" width="260" height="176" rx="10" fill="#0b0b0b" opacity=".85"/><circle cx="34" cy="30" r="3" fill="#d8c3a5"/><circle cx="45" cy="30" r="3" fill="#d8c3a5" opacity=".6"/><circle cx="56" cy="30" r="3" fill="#d8c3a5" opacity=".3"/><rect x="36" y="50" width="70" height="120" rx="35 35 6 6" fill="#d8c3a5"/><rect x="118" y="50" width="70" height="120" rx="6" fill="#8a7456"/><rect x="200" y="50" width="64" height="56" rx="6" fill="#3a2f22" stroke="#d8c3a5"/><rect x="200" y="116" width="64" height="6" rx="3" fill="#d8c3a5"/><rect x="200" y="130" width="40" height="6" rx="3" fill="#d8c3a5" opacity=".5"/><rect x="200" y="148" width="64" height="22" rx="11" fill="#d8c3a5"/></svg></div><div class="card-body"><h3>Luxury Fashion Store</h3><p>Elegant e-commerce design for a boutique brand.</p></div></article>
+<article class="card reveal"><div class="card-img g2"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block"><rect x="20" y="16" width="260" height="176" rx="10" fill="#0b0b0b" opacity=".85"/><circle cx="34" cy="30" r="3" fill="#d8c3a5"/><circle cx="45" cy="30" r="3" fill="#d8c3a5" opacity=".6"/><circle cx="56" cy="30" r="3" fill="#d8c3a5" opacity=".3"/><rect x="40" y="58" width="100" height="12" rx="6" fill="#f3ebdd"/><rect x="40" y="78" width="70" height="12" rx="6" fill="#d8c3a5"/><rect x="40" y="104" width="110" height="6" rx="3" fill="#a89f91"/><rect x="40" y="116" width="90" height="6" rx="3" fill="#a89f91"/><rect x="40" y="142" width="60" height="22" rx="11" fill="#d8c3a5"/><circle cx="212" cy="112" r="46" fill="#d8c3a5"/><circle cx="212" cy="112" r="34" fill="#3a2f22"/><path d="M196 100h32v18a16 16 0 0 1-32 0z" fill="#f3ebdd"/></svg></div><div class="card-body"><h3>Cafe Landing Page</h3><p>Warm, minimal landing page with smooth animations.</p></div></article>
+<article class="card reveal"><div class="card-img g3"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block"><rect x="20" y="16" width="260" height="176" rx="10" fill="#0b0b0b" opacity=".85"/><circle cx="34" cy="30" r="3" fill="#d8c3a5"/><circle cx="45" cy="30" r="3" fill="#d8c3a5" opacity=".6"/><circle cx="56" cy="30" r="3" fill="#d8c3a5" opacity=".3"/><rect x="36" y="48" width="104" height="70" rx="6" fill="#d8c3a5"/><rect x="148" y="48" width="54" height="70" rx="6" fill="#8a7456"/><rect x="210" y="48" width="54" height="70" rx="6" fill="#3a2f22" stroke="#d8c3a5"/><rect x="36" y="126" width="54" height="50" rx="6" fill="#3a2f22" stroke="#d8c3a5"/><rect x="98" y="126" width="104" height="50" rx="6" fill="#8a7456"/><rect x="210" y="126" width="54" height="50" rx="6" fill="#d8c3a5"/><circle cx="88" cy="72" r="12" fill="#0b0b0b" opacity=".35"/></svg></div><div class="card-body"><h3>Photographer Portfolio</h3><p>Clean gallery layout that lets the photos shine.</p></div></article>
+</div>
+</div>
+</section>
+
+<section class="section alt" id="contact">
+<div class="container contact reveal">
+<p class="eyebrow">Contact Me</p>
+<h2>Let’s create <em>something great</em></h2>
+<p style="color:var(--muted)">Email me at<br><a href="mailto:delrelishikalana@gmail.com" style="color:var(--beige);font-family:var(--serif);font-size:1.4rem;word-break:break-all">delrelishikalana@gmail.com</a></p>
+<form id="contactForm">
+<input type="text" id="name" placeholder="Your Name" required>
+<input type="email" id="email" placeholder="Your Email" required>
+<textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+<button type="submit" class="btn btn-p">Send Message</button>
+<p class="form-msg" id="formMsg"></p>
+</form>
+</div>
+</section>
+
+<footer class="footer">
+<p class="logo">Rishika<span>.</span></p>
+<div class="socials"><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">Behance</a></div>
+<p class="copy">© <span id="year"></span> Rishika. All rights reserved.</p>
+</footer>
+
+<script>
+const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>{menuBtn.classList.toggle('open');navLinks.classList.toggle('open')});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menuBtn.classList.remove('open');navLinks.classList.remove('open')}));
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>50));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');e.target.querySelectorAll('.fill').forEach(b=>b.style.width=b.dataset.width+'%');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const form=document.getElementById('contactForm'),msg=document.getElementById('formMsg');
+form.addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('name').value.trim();const em=document.getElementById('email').value.trim(),m=document.getElementById('message').value.trim();msg.textContent='Thank you, '+n+'! Your email app is opening.';window.location.href='mailto:delrelishikalana@gmail.com?subject='+encodeURIComponent('Message from '+n)+'&body='+encodeURIComponent(m+'\n\nReply to: '+em);form.reset()});
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
